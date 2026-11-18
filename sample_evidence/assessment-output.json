@@ -1,0 +1,122 @@
+{
+  "assessment_id": "b1c26501-171c-48bb-b3aa-8f0d5694304d",
+  "timestamp_utc": "2026-11-18T15:12:29.857924+00:00",
+  "frameworks_evaluated": [
+    "SOC2_TYPE_II",
+    "ISO_27001_2022",
+    "NIST_CSF_2_0"
+  ],
+  "controls": [
+    {
+      "control_id": "SOC2-CC7.1",
+      "framework": "SOC2_TYPE_II",
+      "title": "Vulnerability & Detection Monitoring",
+      "description": "The entity uses detection and monitoring procedures to identify changes to configurations and anomalous activity.",
+      "required_evidence_sources": [
+        "detfuzz",
+        "signalbudget"
+      ],
+      "status": "AT_RISK",
+      "status_reason": "DetFuzz empirical resilience run identified 1 VALID_BYPASS finding(s) in active detection rule. Case IDs: M1.",
+      "evidence_citations": [
+        "DetFuzz Suite ID: 4ddc2989-4c84-49fe-801e-996c67a5702f (SHA256: 2dcfa7991210...)",
+        "SignalBudget Run Artifact (SHA256: 2d318a50ae53...)"
+      ],
+      "remediation_notes": "Hardening required for PowerShell obfuscation evasion techniques."
+    },
+    {
+      "control_id": "SOC2-CC7.2",
+      "framework": "SOC2_TYPE_II",
+      "title": "System Operations & Telemetry Monitoring",
+      "description": "The entity monitors system components and operation for anomalies that indicative of malicious acts or vulnerabilities.",
+      "required_evidence_sources": [
+        "signalbudget"
+      ],
+      "status": "COMPLIANT",
+      "status_reason": "Telemetry sources mapped on Pareto frontier with verified fresh pricing contracts.",
+      "evidence_citations": [
+        "DetFuzz Suite ID: 4ddc2989-4c84-49fe-801e-996c67a5702f (SHA256: 2dcfa7991210...)",
+        "SignalBudget Run Artifact (SHA256: 2d318a50ae53...)"
+      ],
+      "remediation_notes": null
+    },
+    {
+      "control_id": "ISO-A.8.16",
+      "framework": "ISO_27001_2022",
+      "title": "Monitoring Activities",
+      "description": "Networks, systems and applications shall be monitored for abnormal behaviour and appropriate actions taken to evaluate potential information security incidents.",
+      "required_evidence_sources": [
+        "detfuzz",
+        "signalbudget"
+      ],
+      "status": "AT_RISK",
+      "status_reason": "DetFuzz empirical resilience run identified 1 VALID_BYPASS finding(s) in active detection rule. Case IDs: M1.",
+      "evidence_citations": [
+        "DetFuzz Suite ID: 4ddc2989-4c84-49fe-801e-996c67a5702f (SHA256: 2dcfa7991210...)",
+        "SignalBudget Run Artifact (SHA256: 2d318a50ae53...)"
+      ],
+      "remediation_notes": "Hardening required for PowerShell obfuscation evasion techniques."
+    },
+    {
+      "control_id": "NIST-DE.CM-01",
+      "framework": "NIST_CSF_2_0",
+      "title": "Networks and Environments Monitored",
+      "description": "Networks and computing environments are monitored to detect potential cybersecurity events and malicious activities.",
+      "required_evidence_sources": [
+        "signalbudget"
+      ],
+      "status": "COMPLIANT",
+      "status_reason": "Telemetry sources mapped on Pareto frontier with verified fresh pricing contracts.",
+      "evidence_citations": [
+        "DetFuzz Suite ID: 4ddc2989-4c84-49fe-801e-996c67a5702f (SHA256: 2dcfa7991210...)",
+        "SignalBudget Run Artifact (SHA256: 2d318a50ae53...)"
+      ],
+      "remediation_notes": null
+    },
+    {
+      "control_id": "NIST-DE.CM-03",
+      "framework": "NIST_CSF_2_0",
+      "title": "Personnel & Activity Monitored",
+      "description": "Host, endpoint, and user activities are monitored to detect potential adverse cybersecurity events.",
+      "required_evidence_sources": [
+        "detfuzz",
+        "signalbudget"
+      ],
+      "status": "AT_RISK",
+      "status_reason": "DetFuzz empirical resilience run identified 1 VALID_BYPASS finding(s) in active detection rule. Case IDs: M1.",
+      "evidence_citations": [
+        "DetFuzz Suite ID: 4ddc2989-4c84-49fe-801e-996c67a5702f (SHA256: 2dcfa7991210...)",
+        "SignalBudget Run Artifact (SHA256: 2d318a50ae53...)"
+      ],
+      "remediation_notes": "Hardening required for PowerShell obfuscation evasion techniques."
+    }
+  ],
+  "verified_artifacts": [
+    {
+      "artifact_id": "4ddc2989-4c84-49fe-801e-996c67a5702f",
+      "source_project": "detfuzz",
+      "artifact_type": "detfuzz-suite-report-1.0",
+      "file_path": "D:/Projects/evidencegrc/sample_evidence/4ddc2989-4c84-49fe-801e-996c67a5702f/reports/suite-report.json",
+      "sha256": "2dcfa799121072036eb216ed1dcb4de75f0f4a3711f5ec361784499c7f98e7fa",
+      "verified": true,
+      "summary": {
+        "suite_status": "COMPLETED",
+        "total_cases": 8,
+        "bypasses": 0
+      }
+    },
+    {
+      "artifact_id": "signalbudget-run",
+      "source_project": "signalbudget",
+      "artifact_type": "pareto-analysis",
+      "file_path": "D:/Projects/evidencegrc/sample_evidence/pareto-analysis.json",
+      "sha256": "2d318a50ae53d485f88647f4068a06f91a5139ecd9c6d9d5f9c18502829ea7dd",
+      "verified": true,
+      "summary": {
+        "pricing_status": "PRICING_FRESH",
+        "non_dominated_count": 7
+      }
+    }
+  ],
+  "overall_status": "AT_RISK"
+}

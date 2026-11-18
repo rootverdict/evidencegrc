@@ -1,0 +1,423 @@
+{
+  "analysis_method": "Pareto frontier over cost, validated detection coverage, and investigation utility. Lower cost is better; higher coverage and utility are better.",
+  "complete_cost_configuration_count": 8,
+  "configuration_count": 8,
+  "configurations": [
+    {
+      "configuration_id": "none",
+      "cost_estimate_kind": "XML_EXPORT_SIZE_PROXY",
+      "cost_status": "NO_SOURCES_SELECTED",
+      "dominated_by": [],
+      "estimated_monthly_cost_usd": 0.0,
+      "estimated_monthly_proxy_cost_usd": 0.0,
+      "investigation_question_ready_count": 0,
+      "known_monthly_cost_usd": 0.0,
+      "known_monthly_proxy_cost_usd": 0.0,
+      "missing_volume_sources": [],
+      "pareto_status": "NON_DOMINATED",
+      "selected_sources": [],
+      "telemetry_ready_detection_count": 0,
+      "validated_detection_count": 0
+    },
+    {
+      "configuration_id": "powershell_script_block",
+      "cost_estimate_kind": "XML_EXPORT_SIZE_PROXY",
+      "cost_status": "ESTIMATED_FROM_24H_LAB_MEASUREMENT",
+      "dominated_by": [],
+      "estimated_monthly_cost_usd": 0.0031863,
+      "estimated_monthly_proxy_cost_usd": 0.0031863,
+      "investigation_question_ready_count": 1,
+      "known_monthly_cost_usd": 0.0031863,
+      "known_monthly_proxy_cost_usd": 0.0031863,
+      "missing_volume_sources": [],
+      "pareto_status": "NON_DOMINATED",
+      "selected_sources": [
+        "powershell_script_block"
+      ],
+      "telemetry_ready_detection_count": 1,
+      "validated_detection_count": 0
+    },
+    {
+      "configuration_id": "powershell_script_block+windows_security_logon",
+      "cost_estimate_kind": "XML_EXPORT_SIZE_PROXY",
+      "cost_status": "ESTIMATED_FROM_24H_LAB_MEASUREMENT",
+      "dominated_by": [],
+      "estimated_monthly_cost_usd": 0.05226951,
+      "estimated_monthly_proxy_cost_usd": 0.05226951,
+      "investigation_question_ready_count": 2,
+      "known_monthly_cost_usd": 0.05226951,
+      "known_monthly_proxy_cost_usd": 0.05226951,
+      "missing_volume_sources": [],
+      "pareto_status": "NON_DOMINATED",
+      "selected_sources": [
+        "powershell_script_block",
+        "windows_security_logon"
+      ],
+      "telemetry_ready_detection_count": 2,
+      "validated_detection_count": 0
+    },
+    {
+      "configuration_id": "sysmon_process_create",
+      "cost_estimate_kind": "XML_EXPORT_SIZE_PROXY",
+      "cost_status": "ESTIMATED_FROM_24H_LAB_MEASUREMENT",
+      "dominated_by": [],
+      "estimated_monthly_cost_usd": 0.2499246,
+      "estimated_monthly_proxy_cost_usd": 0.2499246,
+      "investigation_question_ready_count": 2,
+      "known_monthly_cost_usd": 0.2499246,
+      "known_monthly_proxy_cost_usd": 0.2499246,
+      "missing_volume_sources": [],
+      "pareto_status": "NON_DOMINATED",
+      "selected_sources": [
+        "sysmon_process_create"
+      ],
+      "telemetry_ready_detection_count": 1,
+      "validated_detection_count": 1
+    },
+    {
+      "configuration_id": "sysmon_process_create+powershell_script_block",
+      "cost_estimate_kind": "XML_EXPORT_SIZE_PROXY",
+      "cost_status": "ESTIMATED_FROM_24H_LAB_MEASUREMENT",
+      "dominated_by": [],
+      "estimated_monthly_cost_usd": 0.2531109,
+      "estimated_monthly_proxy_cost_usd": 0.2531109,
+      "investigation_question_ready_count": 3,
+      "known_monthly_cost_usd": 0.2531109,
+      "known_monthly_proxy_cost_usd": 0.2531109,
+      "missing_volume_sources": [],
+      "pareto_status": "NON_DOMINATED",
+      "selected_sources": [
+        "sysmon_process_create",
+        "powershell_script_block"
+      ],
+      "telemetry_ready_detection_count": 2,
+      "validated_detection_count": 1
+    },
+    {
+      "configuration_id": "sysmon_process_create+windows_security_logon",
+      "cost_estimate_kind": "XML_EXPORT_SIZE_PROXY",
+      "cost_status": "ESTIMATED_FROM_24H_LAB_MEASUREMENT",
+      "dominated_by": [],
+      "estimated_monthly_cost_usd": 0.29900781,
+      "estimated_monthly_proxy_cost_usd": 0.29900781,
+      "investigation_question_ready_count": 4,
+      "known_monthly_cost_usd": 0.29900781,
+      "known_monthly_proxy_cost_usd": 0.29900781,
+      "missing_volume_sources": [],
+      "pareto_status": "NON_DOMINATED",
+      "selected_sources": [
+        "sysmon_process_create",
+        "windows_security_logon"
+      ],
+      "telemetry_ready_detection_count": 2,
+      "validated_detection_count": 1
+    },
+    {
+      "configuration_id": "sysmon_process_create+powershell_script_block+windows_security_logon",
+      "cost_estimate_kind": "XML_EXPORT_SIZE_PROXY",
+      "cost_status": "ESTIMATED_FROM_24H_LAB_MEASUREMENT",
+      "dominated_by": [],
+      "estimated_monthly_cost_usd": 0.30219411,
+      "estimated_monthly_proxy_cost_usd": 0.30219411,
+      "investigation_question_ready_count": 5,
+      "known_monthly_cost_usd": 0.30219411,
+      "known_monthly_proxy_cost_usd": 0.30219411,
+      "missing_volume_sources": [],
+      "pareto_status": "NON_DOMINATED",
+      "selected_sources": [
+        "sysmon_process_create",
+        "powershell_script_block",
+        "windows_security_logon"
+      ],
+      "telemetry_ready_detection_count": 3,
+      "validated_detection_count": 1
+    },
+    {
+      "configuration_id": "windows_security_logon",
+      "cost_estimate_kind": "XML_EXPORT_SIZE_PROXY",
+      "cost_status": "ESTIMATED_FROM_24H_LAB_MEASUREMENT",
+      "dominated_by": [
+        "powershell_script_block"
+      ],
+      "estimated_monthly_cost_usd": 0.04908321,
+      "estimated_monthly_proxy_cost_usd": 0.04908321,
+      "investigation_question_ready_count": 1,
+      "known_monthly_cost_usd": 0.04908321,
+      "known_monthly_proxy_cost_usd": 0.04908321,
+      "missing_volume_sources": [],
+      "pareto_status": "DOMINATED",
+      "selected_sources": [
+        "windows_security_logon"
+      ],
+      "telemetry_ready_detection_count": 1,
+      "validated_detection_count": 0
+    }
+  ],
+  "cost_boundary": "All configurations have complete lab-derived cost estimates. Pareto status is final within the current three-source lab measurement set.",
+  "detfuzz_contract": {
+    "cases": [
+      {
+        "case_id": "B0",
+        "classification": "DETECTED",
+        "detection_matched": true,
+        "executable_identity_valid": true,
+        "marker_valid": true,
+        "rule_id": "d4f8c4e4-984d-4f5f-9f6c-1cc6b37f2f62",
+        "rule_slug": null,
+        "telemetry_valid": true
+      },
+      {
+        "case_id": "M1",
+        "classification": "VALID_BYPASS",
+        "detection_matched": false,
+        "executable_identity_valid": true,
+        "marker_valid": true,
+        "rule_id": "d4f8c4e4-984d-4f5f-9f6c-1cc6b37f2f62",
+        "rule_slug": null,
+        "telemetry_valid": true
+      },
+      {
+        "case_id": "M2",
+        "classification": "DETECTED",
+        "detection_matched": true,
+        "executable_identity_valid": true,
+        "marker_valid": true,
+        "rule_id": "d4f8c4e4-984d-4f5f-9f6c-1cc6b37f2f62",
+        "rule_slug": null,
+        "telemetry_valid": true
+      },
+      {
+        "case_id": "M3",
+        "classification": "DETECTED",
+        "detection_matched": true,
+        "executable_identity_valid": true,
+        "marker_valid": true,
+        "rule_id": "d4f8c4e4-984d-4f5f-9f6c-1cc6b37f2f62",
+        "rule_slug": null,
+        "telemetry_valid": true
+      },
+      {
+        "case_id": "M4",
+        "classification": "DETECTED",
+        "detection_matched": true,
+        "executable_identity_valid": true,
+        "marker_valid": true,
+        "rule_id": "d4f8c4e4-984d-4f5f-9f6c-1cc6b37f2f62",
+        "rule_slug": null,
+        "telemetry_valid": true
+      },
+      {
+        "case_id": "M5",
+        "classification": "DETECTED",
+        "detection_matched": true,
+        "executable_identity_valid": true,
+        "marker_valid": true,
+        "rule_id": "d4f8c4e4-984d-4f5f-9f6c-1cc6b37f2f62",
+        "rule_slug": null,
+        "telemetry_valid": true
+      },
+      {
+        "case_id": "NC1",
+        "classification": "INVALID_MUTANT",
+        "detection_matched": true,
+        "executable_identity_valid": true,
+        "marker_valid": true,
+        "rule_id": "d4f8c4e4-984d-4f5f-9f6c-1cc6b37f2f62",
+        "rule_slug": null,
+        "telemetry_valid": true
+      },
+      {
+        "case_id": "B1",
+        "classification": "DETECTED",
+        "detection_matched": true,
+        "executable_identity_valid": true,
+        "marker_valid": true,
+        "rule_id": "d4f8c4e4-984d-4f5f-9f6c-1cc6b37f2f62",
+        "rule_slug": null,
+        "telemetry_valid": true
+      }
+    ],
+    "evidence_files_checked": 63,
+    "evidence_hashes_verified": true,
+    "evidence_manifest_file_count": 63,
+    "legacy_preliminary_classifications_accepted": [
+      "M1"
+    ],
+    "rule_id": "d4f8c4e4-984d-4f5f-9f6c-1cc6b37f2f62",
+    "rule_slug": "detfuzz-v0-powershell-encoded-command",
+    "schema_version": "1.0",
+    "suite_id": "4ddc2989-4c84-49fe-801e-996c67a5702f",
+    "suite_status": "COMPLETED",
+    "telemetry": "Microsoft-Windows-Sysmon/Operational",
+    "validated_rule_ids": [
+      "d4f8c4e4-984d-4f5f-9f6c-1cc6b37f2f62"
+    ]
+  },
+  "dominated": [
+    {
+      "configuration_id": "windows_security_logon",
+      "cost_estimate_kind": "XML_EXPORT_SIZE_PROXY",
+      "cost_status": "ESTIMATED_FROM_24H_LAB_MEASUREMENT",
+      "dominated_by": [
+        "powershell_script_block"
+      ],
+      "estimated_monthly_cost_usd": 0.04908321,
+      "estimated_monthly_proxy_cost_usd": 0.04908321,
+      "investigation_question_ready_count": 1,
+      "known_monthly_cost_usd": 0.04908321,
+      "known_monthly_proxy_cost_usd": 0.04908321,
+      "missing_volume_sources": [],
+      "pareto_status": "DOMINATED",
+      "selected_sources": [
+        "windows_security_logon"
+      ],
+      "telemetry_ready_detection_count": 1,
+      "validated_detection_count": 0
+    }
+  ],
+  "non_dominated": [
+    {
+      "configuration_id": "none",
+      "cost_estimate_kind": "XML_EXPORT_SIZE_PROXY",
+      "cost_status": "NO_SOURCES_SELECTED",
+      "dominated_by": [],
+      "estimated_monthly_cost_usd": 0.0,
+      "estimated_monthly_proxy_cost_usd": 0.0,
+      "investigation_question_ready_count": 0,
+      "known_monthly_cost_usd": 0.0,
+      "known_monthly_proxy_cost_usd": 0.0,
+      "missing_volume_sources": [],
+      "pareto_status": "NON_DOMINATED",
+      "selected_sources": [],
+      "telemetry_ready_detection_count": 0,
+      "validated_detection_count": 0
+    },
+    {
+      "configuration_id": "powershell_script_block",
+      "cost_estimate_kind": "XML_EXPORT_SIZE_PROXY",
+      "cost_status": "ESTIMATED_FROM_24H_LAB_MEASUREMENT",
+      "dominated_by": [],
+      "estimated_monthly_cost_usd": 0.0031863,
+      "estimated_monthly_proxy_cost_usd": 0.0031863,
+      "investigation_question_ready_count": 1,
+      "known_monthly_cost_usd": 0.0031863,
+      "known_monthly_proxy_cost_usd": 0.0031863,
+      "missing_volume_sources": [],
+      "pareto_status": "NON_DOMINATED",
+      "selected_sources": [
+        "powershell_script_block"
+      ],
+      "telemetry_ready_detection_count": 1,
+      "validated_detection_count": 0
+    },
+    {
+      "configuration_id": "powershell_script_block+windows_security_logon",
+      "cost_estimate_kind": "XML_EXPORT_SIZE_PROXY",
+      "cost_status": "ESTIMATED_FROM_24H_LAB_MEASUREMENT",
+      "dominated_by": [],
+      "estimated_monthly_cost_usd": 0.05226951,
+      "estimated_monthly_proxy_cost_usd": 0.05226951,
+      "investigation_question_ready_count": 2,
+      "known_monthly_cost_usd": 0.05226951,
+      "known_monthly_proxy_cost_usd": 0.05226951,
+      "missing_volume_sources": [],
+      "pareto_status": "NON_DOMINATED",
+      "selected_sources": [
+        "powershell_script_block",
+        "windows_security_logon"
+      ],
+      "telemetry_ready_detection_count": 2,
+      "validated_detection_count": 0
+    },
+    {
+      "configuration_id": "sysmon_process_create",
+      "cost_estimate_kind": "XML_EXPORT_SIZE_PROXY",
+      "cost_status": "ESTIMATED_FROM_24H_LAB_MEASUREMENT",
+      "dominated_by": [],
+      "estimated_monthly_cost_usd": 0.2499246,
+      "estimated_monthly_proxy_cost_usd": 0.2499246,
+      "investigation_question_ready_count": 2,
+      "known_monthly_cost_usd": 0.2499246,
+      "known_monthly_proxy_cost_usd": 0.2499246,
+      "missing_volume_sources": [],
+      "pareto_status": "NON_DOMINATED",
+      "selected_sources": [
+        "sysmon_process_create"
+      ],
+      "telemetry_ready_detection_count": 1,
+      "validated_detection_count": 1
+    },
+    {
+      "configuration_id": "sysmon_process_create+powershell_script_block",
+      "cost_estimate_kind": "XML_EXPORT_SIZE_PROXY",
+      "cost_status": "ESTIMATED_FROM_24H_LAB_MEASUREMENT",
+      "dominated_by": [],
+      "estimated_monthly_cost_usd": 0.2531109,
+      "estimated_monthly_proxy_cost_usd": 0.2531109,
+      "investigation_question_ready_count": 3,
+      "known_monthly_cost_usd": 0.2531109,
+      "known_monthly_proxy_cost_usd": 0.2531109,
+      "missing_volume_sources": [],
+      "pareto_status": "NON_DOMINATED",
+      "selected_sources": [
+        "sysmon_process_create",
+        "powershell_script_block"
+      ],
+      "telemetry_ready_detection_count": 2,
+      "validated_detection_count": 1
+    },
+    {
+      "configuration_id": "sysmon_process_create+windows_security_logon",
+      "cost_estimate_kind": "XML_EXPORT_SIZE_PROXY",
+      "cost_status": "ESTIMATED_FROM_24H_LAB_MEASUREMENT",
+      "dominated_by": [],
+      "estimated_monthly_cost_usd": 0.29900781,
+      "estimated_monthly_proxy_cost_usd": 0.29900781,
+      "investigation_question_ready_count": 4,
+      "known_monthly_cost_usd": 0.29900781,
+      "known_monthly_proxy_cost_usd": 0.29900781,
+      "missing_volume_sources": [],
+      "pareto_status": "NON_DOMINATED",
+      "selected_sources": [
+        "sysmon_process_create",
+        "windows_security_logon"
+      ],
+      "telemetry_ready_detection_count": 2,
+      "validated_detection_count": 1
+    },
+    {
+      "configuration_id": "sysmon_process_create+powershell_script_block+windows_security_logon",
+      "cost_estimate_kind": "XML_EXPORT_SIZE_PROXY",
+      "cost_status": "ESTIMATED_FROM_24H_LAB_MEASUREMENT",
+      "dominated_by": [],
+      "estimated_monthly_cost_usd": 0.30219411,
+      "estimated_monthly_proxy_cost_usd": 0.30219411,
+      "investigation_question_ready_count": 5,
+      "known_monthly_cost_usd": 0.30219411,
+      "known_monthly_proxy_cost_usd": 0.30219411,
+      "missing_volume_sources": [],
+      "pareto_status": "NON_DOMINATED",
+      "selected_sources": [
+        "sysmon_process_create",
+        "powershell_script_block",
+        "windows_security_logon"
+      ],
+      "telemetry_ready_detection_count": 3,
+      "validated_detection_count": 1
+    }
+  ],
+  "partial_cost_configuration_count": 0,
+  "pending_cost": [],
+  "pricing": {
+    "age_days": 0,
+    "fresh": true,
+    "freshness_basis": "verified_at",
+    "max_age_days": 90,
+    "reason": "PRICING_WITHIN_MAX_AGE",
+    "retrieved_at": "2026-07-23T00:00:00Z",
+    "status": "PRICING_FRESH",
+    "verified_at": "2026-08-10T00:00:00Z"
+  },
+  "pricing_status": "PRICING_FRESH",
+  "schema_version": "1.0"
+}
