@@ -7,6 +7,7 @@ from dataclasses import asdict
 from evidencegrc.core.verifier import verify_detfuzz_suite, verify_signalbudget_artifact
 from evidencegrc.controls.engine import evaluate_controls
 from evidencegrc.ai.client import GeminiGRCClient
+from evidencegrc.reports.html_generator import generate_html_report
 
 
 def cmd_verify(args):
@@ -79,7 +80,7 @@ def cmd_assess(args):
 
 
 def cmd_ai_audit_pack(args):
-    """Generate Auditor Defense Dossier via Gemini AI layer."""
+    """Generate Auditor Defense Dossier via Gemini AI layer and optionally HTML."""
     detfuzz_ok, detfuzz_hash, detfuzz_data = verify_detfuzz_suite(args.detfuzz_suite)
     sb_ok, sb_hash, sb_data = verify_signalbudget_artifact(args.signalbudget_artifact)
 
@@ -107,6 +108,16 @@ def cmd_ai_audit_pack(args):
         with open(args.output, "w", encoding="utf-8") as f:
             f.write(dossier)
         print(f"\n[+] Auditor dossier exported to: {args.output}")
+
+    if args.html_output:
+        os.makedirs(os.path.dirname(os.path.abspath(args.html_output)), exist_ok=True)
+        html_content = generate_html_report(
+            asdict(report),
+            ai_dossier_markdown=dossier
+        )
+        with open(args.html_output, "w", encoding="utf-8") as f:
+            f.write(html_content)
+        print(f"[+] Interactive HTML Dashboard exported to: {args.html_output}")
 
 
 def cmd_ai_diagnose(args):
@@ -184,6 +195,7 @@ def main():
     p_audit.add_argument("--detfuzz-suite", required=True, help="Path to DetFuzz suite-report.json")
     p_audit.add_argument("--signalbudget-artifact", required=True, help="Path to SignalBudget pareto-analysis.json")
     p_audit.add_argument("--output", help="Path to export Markdown auditor memo")
+    p_audit.add_argument("--html-output", help="Path to export interactive HTML dashboard")
     p_audit.set_defaults(func=cmd_ai_audit_pack)
 
     # ai-diagnose

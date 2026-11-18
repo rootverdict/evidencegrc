@@ -1,0 +1,297 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EvidenceGRC Compliance & Audit Dashboard</title>
+    <style>
+        :root {
+            --bg: #0f172a;
+            --surface: #1e293b;
+            --surface-border: #334155;
+            --text-primary: #f8fafc;
+            --text-secondary: #94a3b8;
+            --accent: #38bdf8;
+            --success: #22c55e;
+            --danger: #ef4444;
+            --warning: #f59e0b;
+        }
+        * { box-sizing: border-box; margin: 0; padding: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; }
+        body { background: var(--bg); color: var(--text-primary); padding: 32px 24px; }
+        .container { max-width: 1200px; margin: 0 auto; }
+        
+        .header { display: flex; justify-content: space-between; align-items: flex-start; border-bottom: 1px solid var(--surface-border); padding-bottom: 24px; margin-bottom: 32px; }
+        .header h1 { font-size: 28px; font-weight: 700; color: #fff; letter-spacing: -0.5px; }
+        .header .subtitle { color: var(--text-secondary); margin-top: 6px; font-size: 14px; }
+        .header-meta { text-align: right; font-size: 13px; color: var(--text-secondary); }
+        
+        .badge { display: inline-block; padding: 4px 12px; border-radius: 9999px; font-size: 12px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.5px; }
+        .badge-compliant { background: rgba(34, 197, 94, 0.15); color: #4ade80; border: 1px solid #22c55e; }
+        .badge-risk { background: rgba(239, 68, 68, 0.15); color: #f87171; border: 1px solid #ef4444; }
+        .badge-warning { background: rgba(245, 158, 11, 0.15); color: #fbbf24; border: 1px solid #f59e0b; }
+        .badge-secondary { background: var(--surface-border); color: var(--text-secondary); }
+        
+        .status-hero { background: var(--surface); border: 1px solid var(--surface-border); border-radius: 12px; padding: 24px; margin-bottom: 32px; display: flex; align-items: center; justify-content: space-between; }
+        .status-hero-left h2 { font-size: 16px; text-transform: uppercase; color: var(--text-secondary); letter-spacing: 1px; }
+        .status-hero-left .status-val { font-size: 26px; font-weight: 800; margin-top: 6px; }
+
+        .card { background: var(--surface); border: 1px solid var(--surface-border); border-radius: 10px; padding: 20px; margin-bottom: 20px; }
+        .section-title { font-size: 20px; font-weight: 700; margin-bottom: 18px; color: #fff; display: flex; align-items: center; gap: 8px; }
+
+        table { width: 100%; border-collapse: collapse; margin-top: 8px; font-size: 14px; }
+        th, td { padding: 12px 14px; text-align: left; border-bottom: 1px solid var(--surface-border); }
+        th { background: #131d2e; color: var(--text-secondary); font-size: 12px; text-transform: uppercase; }
+        code { background: #0b1120; padding: 3px 6px; border-radius: 4px; font-family: monospace; font-size: 12px; color: #38bdf8; }
+
+        .control-card { border-left: 4px solid #3b82f6; }
+        .control-header { display: flex; justify-content: space-between; align-items: flex-start; }
+        .control-id { font-weight: 800; color: #38bdf8; font-size: 15px; margin-right: 8px; }
+        .framework-tag { background: #334155; font-size: 11px; padding: 2px 8px; border-radius: 4px; color: #cbd5e1; }
+        .control-title { font-size: 17px; margin-top: 6px; font-weight: 600; color: #fff; }
+        .control-desc { margin-top: 8px; font-size: 14px; color: var(--text-secondary); }
+        .status-reason { background: rgba(0,0,0,0.25); border-radius: 6px; padding: 10px 14px; margin-top: 12px; font-size: 13px; }
+        .remediation { background: rgba(239, 68, 68, 0.1); border-left: 3px solid var(--danger); padding: 8px 12px; margin-top: 10px; font-size: 13px; color: #fca5a5; }
+        .evidence-box { margin-top: 12px; font-size: 13px; color: var(--text-secondary); }
+        .evidence-box ul { list-style-type: none; margin-top: 6px; }
+        .evidence-box li { margin-bottom: 4px; }
+
+        .ai-dossier-box { background: #090e17; border: 1px solid #1e293b; border-radius: 8px; padding: 20px; font-family: monospace; font-size: 13px; line-height: 1.6; white-space: pre-wrap; color: #e2e8f0; overflow-x: auto; max-height: 600px; }
+        .footer { text-align: center; margin-top: 48px; font-size: 13px; color: var(--text-secondary); border-top: 1px solid var(--surface-border); padding-top: 24px; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header class="header">
+            <div>
+                <h1>EvidenceGRC Compliance Assessment</h1>
+                <div class="subtitle">Deterministic Cryptographic Governance, Risk &amp; Continuous Control Verification</div>
+            </div>
+            <div class="header-meta">
+                <div>Assessment ID: <code>b1c26501-171c-48bb-b3aa-8f0d5694304d</code></div>
+                <div>Generated: <code>2026-11-18T15:12:29.857924+00:00</code></div>
+            </div>
+        </header>
+
+        <div class="status-hero">
+            <div class="status-hero-left">
+                <h2>Continuous Compliance Posture</h2>
+                <div class="status-val">AT_RISK</div>
+            </div>
+            <div>
+                <span class="badge badge-risk" style="font-size: 14px; padding: 8px 18px;">
+                    AT_RISK
+                </span>
+            </div>
+        </div>
+
+        <section style="margin-bottom: 36px;">
+            <h2 class="section-title">Cryptographic Evidence Artifacts</h2>
+            <div class="card" style="padding: 0; overflow: hidden;">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Artifact ID</th>
+                            <th>Source Engine</th>
+                            <th>Contract Type</th>
+                            <th>SHA256 Hash</th>
+                            <th>Verification Status</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        
+        <tr>
+            <td><code>4ddc2989-4c84-49fe-801e-996c67a5702f</code></td>
+            <td><strong>detfuzz</strong></td>
+            <td>detfuzz-suite-report-1.0</td>
+            <td><code title="2dcfa799121072036eb216ed1dcb4de75f0f4a3711f5ec361784499c7f98e7fa">2dcfa79912107203...</code></td>
+            <td><span class="badge badge-compliant">VERIFIED</span></td>
+        </tr>
+        
+        <tr>
+            <td><code>signalbudget-run</code></td>
+            <td><strong>signalbudget</strong></td>
+            <td>pareto-analysis</td>
+            <td><code title="2d318a50ae53d485f88647f4068a06f91a5139ecd9c6d9d5f9c18502829ea7dd">2d318a50ae53d485...</code></td>
+            <td><span class="badge badge-compliant">VERIFIED</span></td>
+        </tr>
+        
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+        <section style="margin-bottom: 36px;">
+            <h2 class="section-title">Framework Control Health (SOC 2, ISO 27001, NIST CSF)</h2>
+            
+        <div class="card control-card">
+            <div class="control-header">
+                <div>
+                    <span class="control-id">SOC2-CC7.1</span>
+                    <span class="framework-tag">SOC2_TYPE_II</span>
+                    <h3 class="control-title">Vulnerability &amp; Detection Monitoring</h3>
+                </div>
+                <span class="badge badge-risk">AT_RISK</span>
+            </div>
+            <p class="control-desc">The entity uses detection and monitoring procedures to identify changes to configurations and anomalous activity.</p>
+            <div class="status-reason">
+                <strong>Status Reason:</strong> DetFuzz empirical resilience run identified 1 VALID_BYPASS finding(s) in active detection rule. Case IDs: M1.
+            </div>
+            <div class='remediation'><strong>Action Required:</strong> Hardening required for PowerShell obfuscation evasion techniques.</div>
+            <div class="evidence-box">
+                <strong>Evidence Citations:</strong>
+                <ul><li><code>DetFuzz Suite ID: 4ddc2989-4c84-49fe-801e-996c67a5702f (SHA256: 2dcfa7991210...)</code></li><li><code>SignalBudget Run Artifact (SHA256: 2d318a50ae53...)</code></li></ul>
+            </div>
+        </div>
+        
+        <div class="card control-card">
+            <div class="control-header">
+                <div>
+                    <span class="control-id">SOC2-CC7.2</span>
+                    <span class="framework-tag">SOC2_TYPE_II</span>
+                    <h3 class="control-title">System Operations &amp; Telemetry Monitoring</h3>
+                </div>
+                <span class="badge badge-compliant">COMPLIANT</span>
+            </div>
+            <p class="control-desc">The entity monitors system components and operation for anomalies that indicative of malicious acts or vulnerabilities.</p>
+            <div class="status-reason">
+                <strong>Status Reason:</strong> Telemetry sources mapped on Pareto frontier with verified fresh pricing contracts.
+            </div>
+            
+            <div class="evidence-box">
+                <strong>Evidence Citations:</strong>
+                <ul><li><code>DetFuzz Suite ID: 4ddc2989-4c84-49fe-801e-996c67a5702f (SHA256: 2dcfa7991210...)</code></li><li><code>SignalBudget Run Artifact (SHA256: 2d318a50ae53...)</code></li></ul>
+            </div>
+        </div>
+        
+        <div class="card control-card">
+            <div class="control-header">
+                <div>
+                    <span class="control-id">ISO-A.8.16</span>
+                    <span class="framework-tag">ISO_27001_2022</span>
+                    <h3 class="control-title">Monitoring Activities</h3>
+                </div>
+                <span class="badge badge-risk">AT_RISK</span>
+            </div>
+            <p class="control-desc">Networks, systems and applications shall be monitored for abnormal behaviour and appropriate actions taken to evaluate potential information security incidents.</p>
+            <div class="status-reason">
+                <strong>Status Reason:</strong> DetFuzz empirical resilience run identified 1 VALID_BYPASS finding(s) in active detection rule. Case IDs: M1.
+            </div>
+            <div class='remediation'><strong>Action Required:</strong> Hardening required for PowerShell obfuscation evasion techniques.</div>
+            <div class="evidence-box">
+                <strong>Evidence Citations:</strong>
+                <ul><li><code>DetFuzz Suite ID: 4ddc2989-4c84-49fe-801e-996c67a5702f (SHA256: 2dcfa7991210...)</code></li><li><code>SignalBudget Run Artifact (SHA256: 2d318a50ae53...)</code></li></ul>
+            </div>
+        </div>
+        
+        <div class="card control-card">
+            <div class="control-header">
+                <div>
+                    <span class="control-id">NIST-DE.CM-01</span>
+                    <span class="framework-tag">NIST_CSF_2_0</span>
+                    <h3 class="control-title">Networks and Environments Monitored</h3>
+                </div>
+                <span class="badge badge-compliant">COMPLIANT</span>
+            </div>
+            <p class="control-desc">Networks and computing environments are monitored to detect potential cybersecurity events and malicious activities.</p>
+            <div class="status-reason">
+                <strong>Status Reason:</strong> Telemetry sources mapped on Pareto frontier with verified fresh pricing contracts.
+            </div>
+            
+            <div class="evidence-box">
+                <strong>Evidence Citations:</strong>
+                <ul><li><code>DetFuzz Suite ID: 4ddc2989-4c84-49fe-801e-996c67a5702f (SHA256: 2dcfa7991210...)</code></li><li><code>SignalBudget Run Artifact (SHA256: 2d318a50ae53...)</code></li></ul>
+            </div>
+        </div>
+        
+        <div class="card control-card">
+            <div class="control-header">
+                <div>
+                    <span class="control-id">NIST-DE.CM-03</span>
+                    <span class="framework-tag">NIST_CSF_2_0</span>
+                    <h3 class="control-title">Personnel &amp; Activity Monitored</h3>
+                </div>
+                <span class="badge badge-risk">AT_RISK</span>
+            </div>
+            <p class="control-desc">Host, endpoint, and user activities are monitored to detect potential adverse cybersecurity events.</p>
+            <div class="status-reason">
+                <strong>Status Reason:</strong> DetFuzz empirical resilience run identified 1 VALID_BYPASS finding(s) in active detection rule. Case IDs: M1.
+            </div>
+            <div class='remediation'><strong>Action Required:</strong> Hardening required for PowerShell obfuscation evasion techniques.</div>
+            <div class="evidence-box">
+                <strong>Evidence Citations:</strong>
+                <ul><li><code>DetFuzz Suite ID: 4ddc2989-4c84-49fe-801e-996c67a5702f (SHA256: 2dcfa7991210...)</code></li><li><code>SignalBudget Run Artifact (SHA256: 2d318a50ae53...)</code></li></ul>
+            </div>
+        </div>
+        
+        </section>
+
+        <section style='margin-bottom: 36px;'><h2 class='section-title'>Gemini AI Auditor Attestation Memo</h2><div class='ai-dossier-box'>**MEMORANDUM FOR RECORD**
+
+**TO:** Technical Oversight Committee / Lead External Auditor
+**FROM:** Office of the Senior Principal Compliance Auditor &amp; GRC Security Architect
+**DATE:** November 18, 2026
+**SUBJECT:** Official Auditor Compliance Defense Dossier: Assessment f469ea6b-f15f-429d-af17-82e67a91e2bf
+**STATUS:** **AT RISK** – Remediation Required for Framework Attestation
+
+---
+
+### 1. EXECUTIVE SUMMARY &amp; AUDIT OPINION
+
+This dossier provides a formal attestation of the security control environment as of 2026-11-18T15:15:42Z. Based on empirical evidence gathered through automated GRC telemetry and resilience testing, the current posture is classified as **AT RISK**. 
+
+While the entity demonstrates high maturity in telemetry cost-optimization and signal mapping (SignalBudget), a critical non-conformity was identified during automated red-team fuzzing (DetFuzz). Specifically, a validated bypass (Case ID: M1) exists within the active detection logic, rendering the entity non-compliant with specific criteria under SOC 2 Type II (Trust Services Criteria), ISO 27001:2022, and NIST CSF 2.0. A qualified opinion is issued pending the hardening of PowerShell obfuscation detection.
+
+---
+
+### 2. SCOPE &amp; VERIFIED TECHNICAL EVIDENCE
+
+The scope of this audit encompasses the detection and monitoring infrastructure evaluated against SOC 2 Type II, ISO 27001:2022, and NIST CSF 2.0 frameworks. All findings are anchored to the following cryptographically verified artifacts:
+
+| Artifact ID | Source Project | Type | SHA-256 Hash |
+| :--- | :--- | :--- | :--- |
+| **4ddc2989-4c84-49fe-801e-996c67a5702f** | DetFuzz | Suite Report 1.0 | `2dcfa799121072036eb216ed1dcb4de75f0f4a3711f5ec361784499c7f98e7fa` |
+| **signalbudget-run** | SignalBudget | Pareto Analysis | `2d318a50ae53d485f88647f4068a06f91a5139ecd9c6d9d5f9c18502829ea7dd` |
+
+**Empirical Metrics:**
+*   **Total Test Cases:** 8
+*   **Verified Bypasses:** 1 (Case ID: M1)
+*   **Telemetry Pareto Frontier:** 7 Non-dominated sources identified.
+*   **Pricing Status:** PRICING_FRESH (Verified).
+
+---
+
+### 3. EVALUATION OF CONTROLS
+
+#### A. SOC 2 Type II (Trust Services Criteria)
+*   **SOC2-CC7.1 (Vulnerability &amp; Detection Monitoring): AT RISK.** 
+    *   *Auditor Note:* Detection procedures failed to identify anomalous activity during the DetFuzz resilience run. The presence of `VALID_BYPASS` in Case M1 indicates that configuration monitoring is insufficient to capture advanced evasion.
+*   **SOC2-CC7.2 (System Operations &amp; Telemetry): COMPLIANT.**
+    *   *Auditor Note:* SignalBudget analysis confirms telemetry sources are optimized on the Pareto frontier, ensuring comprehensive system component monitoring with fresh pricing contracts.
+
+#### B. ISO 27001:2022 (Information Security Management)
+*   **ISO-A.8.16 (Monitoring Activities): AT RISK.**
+    *   *Auditor Note:* The requirement for monitoring &quot;abnormal behaviour&quot; is not fully met. Empirical testing (Artifact `4ddc2989...`) confirms that PowerShell-based obfuscation bypasses the current monitoring stack.
+
+#### C. NIST CSF 2.0 (Detect Function)
+*   **NIST-DE.CM-01 (Environments Monitored): COMPLIANT.**
+    *   *Auditor Note:* Infrastructure environments are successfully mapped to telemetry sources via SignalBudget.
+*   **NIST-DE.CM-03 (Personnel &amp; Activity Monitored): AT RISK.**
+    *   *Auditor Note:* Host and endpoint activity monitoring failed to detect the M1 bypass scenario, indicating a gap in the detection of adverse cybersecurity events.
+
+---
+
+### 4. FINDINGS, COMPENSATING CONTROLS &amp; RISK ACCEPTANCE
+
+#### Finding ID: M1 - Detection Evasion via PowerShell Obfuscation
+*   **Description:** The DetFuzz empirical resilience run identified a valid bypass in the active detection rule set.
+*   **Technical Root Cause:** Current detection logic lacks the entropy analysis or de-obfuscation routines required to identify hardened PowerShell evasion techniques.
+*   **</div></section>
+
+        
+
+        <footer class="footer">
+            Powered by <strong>EvidenceGRC</strong> &bull; Bridging DetFuzz &amp; SignalBudget via Google Gemini 3.5 AI Engine
+        </footer>
+    </div>
+</body>
+</html>
