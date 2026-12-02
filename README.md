@@ -5,8 +5,8 @@
 EvidenceGRC bridges the gap between technical detection engineering, security telemetry economics, and regulatory compliance frameworks (**SOC 2 Type II**, **ISO 27001:2022**, and **NIST CSF 2.0**).
 
 Instead of subjective questionnaires, manual spreadsheets, or screenshot-based compliance checks, EvidenceGRC evaluates continuous compliance using:
-1. **Empirical Detection Testing Evidence** from [DetFuzz](https://github.com/aryan/detfuzz) (Sysmon process telemetry & mutation resilience).
-2. **Cost-Aware Telemetry Contracts** from [SignalBudget](https://github.com/aryan/signalbudget) (Pareto-optimal SIEM log retention & pricing freshness).
+1. **Empirical Detection Testing Evidence** from [DetFuzz](https://github.com/rootverdict/detfuzz) (Sysmon process telemetry & mutation resilience).
+2. **Cost-Aware Telemetry Contracts** from [SignalBudget](https://github.com/rootverdict/signalbudget) (Pareto-optimal SIEM log retention & pricing freshness).
 3. **Gemini AI Defensibility Layer** (Google Gemini 3.5 / 3.x Flash) for automated auditor memo synthesis, bypass root-cause diagnosis, and board-level risk acceptance memos.
 
 ---
