@@ -4,10 +4,39 @@ import json
 import os
 import sys
 from dataclasses import asdict
-from evidencegrc.core.verifier import verify_detfuzz_suite, verify_signalbudget_artifact
+from evidencegrc.core.verifier import (
+    verify_detfuzz_suite,
+    verify_evidence_manifest,
+    verify_signalbudget_artifact,
+)
 from evidencegrc.controls.engine import evaluate_controls
 from evidencegrc.ai.client import GeminiGRCClient
 from evidencegrc.reports.html_generator import generate_html_report
+
+
+def _check_manifest(args, suite_data):
+    """Re-verify the DetFuzz evidence manifest next to the suite report."""
+    manifest_path = args.manifest or os.path.join(
+        os.path.dirname(os.path.abspath(args.detfuzz_suite)), "evidence-manifest.json"
+    )
+    if not os.path.isfile(manifest_path):
+        return None
+    return verify_evidence_manifest(manifest_path, args.evidence_root, suite_data)
+
+
+def _print_manifest(result):
+    if result is None:
+        print("[*] Evidence manifest: not found next to the suite report (skipped)")
+        return
+    print(f"[*] Evidence manifest: {result['manifest_path']}")
+    print(f"    Status : {result['status']}")
+    print(f"    Files  : {result['verified']}/{result['total']} re-hashed and matched")
+    if result["missing"]:
+        print(f"    Missing: {len(result['missing'])} file(s) not available locally (pass --evidence-root)")
+    for rel in result["mismatched"]:
+        print(f"    MISMATCH: {rel}")
+    for err in result["errors"]:
+        print(f"    ERROR  : {err}")
 
 
 def cmd_verify(args):
@@ -16,13 +45,18 @@ def cmd_verify(args):
     print(" EvidenceGRC: Cryptographic Evidence Verifier")
     print("=" * 60)
 
-    detfuzz_ok, detfuzz_hash, _ = verify_detfuzz_suite(args.detfuzz_suite)
+    detfuzz_ok, detfuzz_hash, detfuzz_data = verify_detfuzz_suite(args.detfuzz_suite)
     print(f"[*] DetFuzz Suite: {args.detfuzz_suite}")
     if detfuzz_ok:
         print(f"    Status : VALID CONTRACT")
         print(f"    SHA256 : {detfuzz_hash}")
     else:
         print(f"    Status : FAILED ({detfuzz_hash})")
+        sys.exit(1)
+
+    manifest_result = _check_manifest(args, detfuzz_data)
+    _print_manifest(manifest_result)
+    if manifest_result is not None and manifest_result["status"] == "FAILED":
         sys.exit(1)
 
     sb_ok, sb_hash, _ = verify_signalbudget_artifact(args.signalbudget_artifact)
@@ -34,7 +68,11 @@ def cmd_verify(args):
         print(f"    Status : FAILED ({sb_hash})")
         sys.exit(1)
 
-    print("\n[+] Verification SUCCESS: All evidence artifacts intact and verified.")
+    if manifest_result is not None and manifest_result["status"] == "UNVERIFIED":
+        print("\n[+] Verification SUCCESS: artifacts valid and manifest consistent; "
+              "raw evidence files not re-hashed (supply --evidence-root to verify each file).")
+    else:
+        print("\n[+] Verification SUCCESS: All evidence artifacts intact and verified.")
 
 
 def cmd_assess(args):
@@ -49,10 +87,17 @@ def cmd_assess(args):
         print(f"[-] SignalBudget verification failed: {sb_hash}")
         sys.exit(1)
 
+    manifest_result = _check_manifest(args, detfuzz_data)
+    if manifest_result is not None and manifest_result["status"] == "FAILED":
+        _print_manifest(manifest_result)
+        print("[-] Evidence manifest verification failed; refusing to assess tampered evidence.")
+        sys.exit(1)
+
     report = evaluate_controls(
         detfuzz_data, detfuzz_hash,
         sb_data, sb_hash,
-        args.detfuzz_suite, args.signalbudget_artifact
+        args.detfuzz_suite, args.signalbudget_artifact,
+        manifest_result=manifest_result,
     )
 
     print("=" * 60)
@@ -181,12 +226,16 @@ def main():
     p_verify = subparsers.add_parser("verify", help="Verify cryptographic hashes and data contracts.")
     p_verify.add_argument("--detfuzz-suite", required=True, help="Path to DetFuzz suite-report.json")
     p_verify.add_argument("--signalbudget-artifact", required=True, help="Path to SignalBudget pareto-analysis.json")
+    p_verify.add_argument("--manifest", help="Path to DetFuzz evidence-manifest.json (default: next to the suite report)")
+    p_verify.add_argument("--evidence-root", help="Directory holding the raw evidence files listed in the manifest")
     p_verify.set_defaults(func=cmd_verify)
 
     # assess
     p_assess = subparsers.add_parser("assess", help="Assess compliance across SOC 2, ISO 27001, and NIST CSF.")
     p_assess.add_argument("--detfuzz-suite", required=True, help="Path to DetFuzz suite-report.json")
     p_assess.add_argument("--signalbudget-artifact", required=True, help="Path to SignalBudget pareto-analysis.json")
+    p_assess.add_argument("--manifest", help="Path to DetFuzz evidence-manifest.json (default: next to the suite report)")
+    p_assess.add_argument("--evidence-root", help="Directory holding the raw evidence files listed in the manifest")
     p_assess.add_argument("--output", help="Path to export assessment JSON")
     p_assess.set_defaults(func=cmd_assess)
 

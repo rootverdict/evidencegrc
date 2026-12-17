@@ -1,5 +1,5 @@
 """Compliance control mapping engine (SOC 2, ISO 27001, NIST CSF)."""
-from typing import List, Dict, Any
+from typing import List, Dict, Any, Optional
 from evidencegrc.core.models import (
     ControlMapping,
     ControlStatus,
@@ -59,7 +59,8 @@ def evaluate_controls(
     signalbudget_data: Dict[str, Any],
     sb_hash: str,
     detfuzz_file: str,
-    sb_file: str
+    sb_file: str,
+    manifest_result: Optional[Dict[str, Any]] = None,
 ) -> ComplianceReport:
     """
     Evaluates evidence against standard compliance controls and assigns deterministic statuses.
@@ -75,7 +76,10 @@ def evaluate_controls(
             summary={
                 "suite_status": detfuzz_data.get("suite_status"),
                 "total_cases": len(detfuzz_data.get("cases", [])),
-                "bypasses": sum(1 for c in detfuzz_data.get("cases", []) if c.get("result") == "VALID_BYPASS")
+                "bypasses": sum(1 for c in detfuzz_data.get("cases", []) if c.get("classification") == "VALID_BYPASS"),
+                "manifest_status": (manifest_result or {}).get("status", "NOT_CHECKED"),
+                "manifest_files_verified": (manifest_result or {}).get("verified", 0),
+                "manifest_files_total": (manifest_result or {}).get("total", 0),
             }
         ),
         EvidenceArtifact(
@@ -113,7 +117,11 @@ def evaluate_controls(
             evidence_citations=[
                 f"DetFuzz Suite ID: {detfuzz_data.get('suite_id')} (SHA256: {detfuzz_hash[:12]}...)",
                 f"SignalBudget Run Artifact (SHA256: {sb_hash[:12]}...)"
-            ]
+            ] + ([
+                f"DetFuzz Evidence Manifest: {manifest_result['status']} "
+                f"({manifest_result['verified']}/{manifest_result['total']} files re-hashed, "
+                f"manifest SHA256: {manifest_result.get('manifest_sha256', '')[:12]}...)"
+            ] if manifest_result else [])
         )
 
         if "detfuzz" in ctrl.required_evidence_sources:

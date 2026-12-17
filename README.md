@@ -23,7 +23,7 @@ Instead of subjective questionnaires, manual spreadsheets, or screenshot-based c
                 ▼                                       ▼
  ┌──────────────────────────────────────────────────────────────────────┐
  │                          EvidenceGRC Core                            │
- │  - Cryptographic Manifest Verifier (SHA256, schema-strict)           │
+ │  - Cryptographic Manifest Verifier (per-file SHA256, schema-strict)  │
  │  - Continuous Control Mapping Engine (SOC 2, ISO 27001, NIST CSF)    │
  │  - Dynamic Control State Machine (COMPLIANT, AT_RISK, INSUFFICIENT)  │
  └──────────────────────────────────┬───────────────────────────────────┘
@@ -58,6 +58,13 @@ python -m evidencegrc.cli verify \
   --detfuzz-suite sample_evidence/4ddc2989-4c84-49fe-801e-996c67a5702f/reports/suite-report.json \
   --signalbudget-artifact sample_evidence/pareto-analysis.json
 ```
+
+The `verify` and `assess` commands also re-verify the DetFuzz `evidence-manifest.json`
+(found next to the suite report, or passed with `--manifest`): the manifest must match the
+copy embedded in the suite report, and with `--evidence-root <dir>` every listed evidence file
+is re-hashed (SHA-256 + size). Any mismatch fails the run, and `assess` refuses to evaluate
+tampered evidence. Without the raw evidence directory the manifest is reported as
+`UNVERIFIED` rather than silently passed.
 
 ### 2. Multi-Framework Compliance Assessment
 ```bash
